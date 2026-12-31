@@ -1,63 +1,38 @@
-<!doctype html>
-<html lang="fa" dir="rtl">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>گلد سنتر | مدل سه‌بعدی مفهومی</title>
-<style>
-*{box-sizing:border-box}html,body,#view{margin:0;width:100%;height:100%;overflow:hidden;background:#111820;color:#f5f0e7;font-family:Tahoma,Arial,sans-serif}canvas{display:block}
-.top{position:absolute;top:12px;right:12px;left:12px;display:flex;justify-content:space-between;gap:8px;pointer-events:none}
-.brand,.hint,.note{background:#121a22eF;border:1px solid #ffffff25;border-radius:13px;padding:10px 13px;backdrop-filter:blur(10px);pointer-events:auto}
-.brand b{color:#d3a34c}.brand small{display:block;color:#c5cbd0;font-size:11px;margin-top:4px}.hint{font-size:12px}
-.toolbar{position:absolute;bottom:12px;left:12px;right:12px;display:flex;gap:7px;justify-content:center;flex-wrap:wrap}
-button{border:1px solid #ffffff30;background:#17232ddd;color:#fff;border-radius:11px;padding:10px 12px;font-size:12px}
-button.active{background:#d3a34c;color:#17191b}.note{position:absolute;bottom:65px;left:12px;font-size:11px;color:#d0d5d9;max-width:min(520px,calc(100% - 24px))}
-@media(max-width:600px){.hint{display:none}.toolbar button{padding:9px;font-size:11px}.note{bottom:112px}}
-</style>
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
-</head>
-<body><div id="view"></div>
-<div class="top"><div class="brand"><b>گلد سنتر</b><small>مدل سه‌بعدی مفهومی · طبقه همکف و گالری بالا</small></div><div class="hint">چرخش: کشیدن · زوم: دو انگشت یا اسکرول · حرکت: راست‌کلیک</div></div>
-<div class="note">این نسخه، مدل حجمی مفهومی برای نمایش و بررسی اولیه است؛ ابعاد و جانمایی واحدها باید با نقشه اجرایی تطبیق داده شوند.</div>
-<div class="toolbar"><button id="all" class="active">نمای کامل</button><button id="ground">همکف</button><button id="upper">طبقه بالا</button><button id="shops">برجسته‌سازی واحدها</button><button id="reset">نمای اولیه</button></div>
+<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>گلد سنتر | مدل سه‌بعدی</title>
+<style>*{box-sizing:border-box}html,body,#v{margin:0;width:100%;height:100%;overflow:hidden;background:#101820;color:#fff;font-family:Tahoma}canvas{display:block}.head{position:absolute;top:12px;right:12px;left:12px;display:flex;justify-content:space-between;gap:8px;pointer-events:none}.panel{background:#111b24ed;border:1px solid #ffffff2b;border-radius:13px;padding:10px 13px;backdrop-filter:blur(10px);pointer-events:auto}.brand b{color:#e0b45e}.brand small{display:block;color:#bbc4ca;font-size:10px;margin-top:4px}.hint{font-size:11px}.buttons{position:absolute;bottom:12px;left:10px;right:10px;display:flex;justify-content:center;gap:6px;flex-wrap:wrap}button{background:#1b2a34;color:#fff;border:1px solid #ffffff40;border-radius:10px;padding:10px 12px;font:12px Tahoma}button.active{background:#d2a34d;color:#17202a}.info{position:absolute;top:80px;left:12px;max-width:210px;font-size:11px;line-height:1.9}@media(max-width:600px){.hint{display:none}.buttons{bottom:8px}.buttons button{padding:9px;font-size:11px}.info{max-width:170px}}</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script></head><body><div id="v"></div><div class="head"><div class="panel brand"><b>گلد سنتر</b><small>مدل سه‌بعدی تعاملی · طرح مفهومی دو طبقه</small></div><div class="panel hint">چرخش با کشیدن · زوم با اسکرول · لمس واحد برای اطلاعات</div></div><div class="panel info">فرم نامنظم · آتریوم مرکزی بیضی · واحدهای تجاری · راهروها · پله‌برقی و آسانسور</div><div class="buttons"><button id="all" class="active">کل ساختمان</button><button id="g">همکف</button><button id="u">طبقه دوم</button><button id="r">سقف</button><button id="s">واحدها</button><button id="reset">نمای اولیه</button></div>
 <script type="module">
-import * as THREE from 'three';
-import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
-const host=document.querySelector('#view'),scene=new THREE.Scene();scene.background=new THREE.Color(0x111820);
-const camera=new THREE.PerspectiveCamera(45,innerWidth/innerHeight,.1,300);camera.position.set(65,-78,62);camera.up.set(0,0,1);
-const renderer=new THREE.WebGLRenderer({antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setSize(innerWidth,innerHeight);renderer.shadowMap.enabled=true;renderer.outputColorSpace=THREE.SRGBColorSpace;host.appendChild(renderer.domElement);
-const controls=new OrbitControls(camera,renderer.domElement);controls.enableDamping=true;controls.target.set(0,0,4);controls.maxPolarAngle=Math.PI*.49;controls.minDistance=18;controls.maxDistance=160;
-scene.add(new THREE.HemisphereLight(0xe9efff,0x51402f,2));const sun=new THREE.DirectionalLight(0xffdfaa,2.7);sun.position.set(-35,-30,65);sun.castShadow=true;scene.add(sun);
-const root=new THREE.Group();scene.add(root);
-const mat=(c,m=0,r=.4)=>new THREE.MeshStandardMaterial({color:c,metalness:m,roughness:r});
-const gold=mat(0xc9953d,.7,.25),wall=mat(0xe2d9c7,0,.8),dark=mat(0x252a2e,.45),glass=new THREE.MeshPhysicalMaterial({color:0x78a9b3,transparent:true,opacity:.38,roughness:.12}),floorMat=mat(0x8c8270,.15,.25),white=mat(0xf0ece3);
-function box(name,x,y,z,w,d,h,material,group=root){const o=new THREE.Mesh(new THREE.BoxGeometry(w,d,h),material);o.name=name;o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;group.add(o);return o}
-function cyl(name,x,y,z,r,h,material,group=root){const o=new THREE.Mesh(new THREE.CylinderGeometry(r,r,h,24),material);o.name=name;o.position.set(x,y,z);o.castShadow=true;group.add(o);return o}
-const ground=new THREE.Group(),upper=new THREE.Group();root.add(ground,upper);
-box('کف همکف',0,0,-.25,48,62,.5,floorMat,ground);
-box('کف طبقه بالا',0,0,4.55,48,62,.35,floorMat,upper);
-for(const [x,y,w,d] of [[0,31,48,.35],[0,-31,48,.35],[-24,0,.35,62],[24,0,.35,62]]){box('دیوار پیرامونی',x,y,2.1,w,d,4.2,wall,ground);box('جان‌پناه طبقه بالا',x,y,5.25,w,d,1.05,wall,upper)}
-// ستون‌های سازه‌ای در دو طبقه
-for(const x of [-20,-10,10,20])for(const y of [-26,-17,-8,8,17,26]){cyl('ستون سنگی',x,y,2.1,.38,4.2,wall,ground);cyl('پایه طلایی',x,y,.18,.5,.28,gold,ground);cyl('ستون طبقه بالا',x,y,6.65,.32,4.2,wall,upper)}
-// فضای مرکزی باز و حلقه‌های طلایی
-for(const [z,r] of [[.25,7],[4.75,7]]){const ring=new THREE.Mesh(new THREE.TorusGeometry(r,.16,12,80),gold);ring.scale.y=.78;ring.rotation.x=Math.PI/2;ring.position.set(0,0,z);(z<1?ground:upper).add(ring)}
-cyl('حوض مرکزی',0,0,.02,3.8,.22,dark,ground);cyl('آب‌نمای مرکزی',0,0,.16,3.45,.08,mat(0x277c91,.4,.15),ground);
-for(let i=0;i<12;i++){let a=i*Math.PI/6;cyl('ستونک آبنما',2.2*Math.cos(a),2.2*Math.sin(a),.8,.05,1.3,glass,ground)}
-// واحدهای تجاری در پیرامون و ردیف‌های داخلی
-const shopMeshes=[];
-function shop(x,y,z,w,d,rot,group,num){const g=new THREE.Group();g.position.set(x,y,z);g.rotation.z=rot;group.add(g);const shell=box('واحد '+num,0,d/2,1.55,w,d,3.1,wall,g);box('ویترین شیشه‌ای',0,.05,1.55,w-.12,.08,2.55,glass,g);box('قاب طلایی',0,-.04,2.95,w,.18,.35,gold,g);box('پیشخوان',0,1,.55,w*.65,.65,.95,white,g);shopMeshes.push(shell)}
-let n=1;for(let i=0;i<14;i++){let x=-21+i*3.23;shop(x,-30,0,2.8,4,0,ground,n++);shop(x,30,0,2.8,4,Math.PI,ground,n++)}
-for(let i=0;i<10;i++){let y=-24+i*5.3;shop(-23,y,0,2.5,4,-Math.PI/2,ground,n++);shop(23,y,0,2.5,4,Math.PI/2,ground,n++)}
-for(let i=0;i<5;i++){let x=-9+i*4.5;shop(x,-13,0,3.8,3.5,Math.PI,ground,n++);shop(x,13,0,3.8,3.5,0,ground,n++)}
-for(let i=0;i<10;i++){let x=-20+i*4.4;shop(x,-29,4.75,3.6,3.8,0,upper,n++);shop(x,29,4.75,3.6,3.8,Math.PI,upper,n++)}
-// پله‌برقی و نورگیر
-for(let level=0;level<2;level++){let grp=level?upper:ground;for(let i=0;i<16;i++){let s=box('پله‌برقی',15,-8+i*.48,level*4.8+.35+i*.1,2,.38,.12,gold,grp);s.rotation.x=-.18}}
-const dome=new THREE.Mesh(new THREE.SphereGeometry(1,48,24,0,Math.PI*2,0,Math.PI/2),glass);dome.scale.set(11,9,2);dome.position.z=9.4;upper.add(dome);
-const grid=new THREE.GridHelper(100,50,0x58616a,0x303943);grid.position.z=-.55;root.add(grid);
-function show(mode){ground.visible=mode!=='upper';upper.visible=mode!=='ground';}
-document.querySelector('#all').onclick=()=>{show('all');setActive('all')};document.querySelector('#ground').onclick=()=>{show('ground');setActive('ground')};document.querySelector('#upper').onclick=()=>{show('upper');setActive('upper')};
-let highlighted=false;document.querySelector('#shops').onclick=()=>{highlighted=!highlighted;shopMeshes.forEach(o=>o.material=highlighted?gold:wall);document.querySelector('#shops').classList.toggle('active',highlighted)};
-function setActive(id){document.querySelectorAll('.toolbar button').forEach(b=>b.classList.toggle('active',b.id===id))}
-document.querySelector('#reset').onclick=()=>{show('all');camera.position.set(65,-78,62);controls.target.set(0,0,4);controls.update();setActive('all')};
-function animate(){requestAnimationFrame(animate);controls.update();renderer.render(scene,camera)}animate();
-addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
+import * as T from 'three';import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+const scene=new T.Scene();scene.background=new T.Color(0x101820);const camera=new T.PerspectiveCamera(43,innerWidth/innerHeight,.1,300);camera.up.set(0,0,1);camera.position.set(68,-78,65);const renderer=new T.WebGLRenderer({antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setSize(innerWidth,innerHeight);renderer.shadowMap.enabled=true;document.querySelector('#v').appendChild(renderer.domElement);const orbit=new OrbitControls(camera,renderer.domElement);orbit.enableDamping=true;orbit.target.set(0,0,4);orbit.maxPolarAngle=Math.PI*.49;orbit.minDistance=18;
+scene.add(new T.HemisphereLight(0xf0f1ff,0x51402f,2));let sun=new T.DirectionalLight(0xffdfb1,2.6);sun.position.set(-35,-40,70);sun.castShadow=true;scene.add(sun);
+const M={gold:new T.MeshStandardMaterial({color:0xc99743,metalness:.72,roughness:.25}),wall:new T.MeshStandardMaterial({color:0xe4ddcf,roughness:.8}),floor:new T.MeshStandardMaterial({color:0x81796c,metalness:.12,roughness:.25}),dark:new T.MeshStandardMaterial({color:0x252a2e,metalness:.45}),glass:new T.MeshPhysicalMaterial({color:0x78a9b5,transparent:true,opacity:.4,roughness:.12}),white:new T.MeshStandardMaterial({color:0xf4eee2}),water:new T.MeshStandardMaterial({color:0x277f94,metalness:.4})};
+const root=new T.Group();scene.add(root);const levels=[new T.Group(),new T.Group()],roof=new T.Group();root.add(...levels,roof);const shopMeshes=[];let shopId=0;
+function cube(g,n,x,y,z,w,d,h,m){let o=new T.Mesh(new T.BoxGeometry(w,d,h),m);o.name=n;o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;g.add(o);return o}function cyl(g,n,x,y,z,r,h,m){let o=new T.Mesh(new T.CylinderGeometry(r,r,h,32),m);o.name=n;o.position.set(x,y,z);o.castShadow=true;g.add(o);return o}
+const outline=[[-23,-28],[-18,-31],[17,-31],[23,-25],[24,22],[18,30],[-17,31],[-24,24]];
+function slab(g,z){let sh=new T.Shape();sh.moveTo(...outline[0]);outline.slice(1).forEach(p=>sh.lineTo(...p));sh.closePath();let hole=new T.Path();for(let i=0;i<=64;i++){let a=i/64*Math.PI*2,x=7*Math.cos(a),y=5*Math.sin(a);i?hole.lineTo(x,y):hole.moveTo(x,y)}hole.closePath();sh.holes.push(hole);let mesh=new T.Mesh(new T.ExtrudeGeometry(sh,{depth:.38,bevelEnabled:false,curveSegments:48}),M.floor);mesh.position.z=z-.38;g.add(mesh)}
+slab(levels[0],0);slab(levels[1],4.8);
+function perimeter(g,z,h){for(let i=0;i<outline.length;i++){let a=outline[i],b=outline[(i+1)%outline.length],dx=b[0]-a[0],dy=b[1]-a[1],len=Math.hypot(dx,dy),o=cube(g,'دیوار پیرامونی',(a[0]+b[0])/2,(a[1]+b[1])/2,z+h/2,len,.32,h,M.wall);o.rotation.z=Math.atan2(dy,dx)}}perimeter(levels[0],0,4.4);perimeter(levels[1],4.8,1.1);
+for(let L=0;L<2;L++){let g=levels[L],z=L*4.8;for(let x of [-19,-10,10,19])for(let y of [-25,-16,-7,7,16,25])if((x/7)**2+(y/5)**2>1.5){cyl(g,'ستون سنگی',x,y,z+2.1,.38,4.2,M.wall);cyl(g,'سرستون طلایی',x,y,z+4.1,.5,.24,M.gold)}
+for(let i=0;i<64;i++){let a=i*Math.PI/32,x=7*Math.cos(a),y=5*Math.sin(a);cyl(g,'پایه نرده آتریوم',x,y,z+.58,.05,1.05,M.gold);let b=a+Math.PI/64,x2=7*Math.cos(b),y2=5*Math.sin(b),p=cube(g,'شیشه نرده',(x+x2)/2,(y+y2)/2,z+.58,Math.hypot(x2-x,y2-y),.04,.88,M.glass);p.rotation.z=Math.atan2(y2-y,x2-x)}}
+cyl(levels[0],'حوض مرکزی',0,0,.03,3.8,.28,M.dark);cyl(levels[0],'آب‌نما',0,0,.2,3.45,.08,M.water);
+function shop(x,y,z,w,d,a,g){shopId++;let q=new T.Group();q.position.set(x,y,z);q.rotation.z=a;g.add(q);cube(q,'بدنه واحد '+shopId,0,d/2,1.5,w,d,3,M.wall);let front=cube(q,'ویترین واحد '+shopId,0,.04,1.5,w-.15,.08,2.5,M.glass);cube(q,'قاب طلایی واحد',0,-.04,2.9,w,.18,.35,M.gold);cube(q,'پیشخوان',0,1,.55,w*.65,.7,1,M.white);shopMeshes.push(front)}
+// 60 واحد پیرامونی و 10 واحد داخلی در همکف
+for(let i=0;i<15;i++){let x=-19+i*2.7;shop(x,-29,0,2.35,4,0,levels[0]);shop(x,29,0,2.35,4,Math.PI,levels[0])}
+for(let i=0;i<15;i++){let y=-24+i*3.35;shop(-22.5,y,0,2.7,4,-Math.PI/2,levels[0]);shop(22.5,y,0,2.7,4,Math.PI/2,levels[0])}
+for(let y of [-14,14])for(let i=0;i<5;i++)shop(-8+i*4,y,0,3.5,3.3,y<0?Math.PI:0,levels[0]);
+// گالری مفهومی طبقه دوم
+for(let i=0;i<10;i++){let x=-18+i*4;shop(x,-28,4.8,3.4,3.6,0,levels[1]);shop(x,28,4.8,3.4,3.6,Math.PI,levels[1])}
+// راهروهای پیرامونی و هسته‌های عمودی
+for(let g of levels){let z=g===levels[0]?.04:4.84;for(let x of [-12,12])cube(g,'راهرو اصلی',x,0,z,1.8,42,.06,M.white);for(let y of [-10,10])cube(g,'راهرو عرضی',0,y,z,30,1.7,.06,M.white)}
+for(let [x,y] of [[-14,-4],[14,4]]){let e=new T.Group();e.position.set(x,y,0);levels[0].add(e);cube(e,'پله‌برقی',0,0,1,2,8,.35,M.dark);for(let i=0;i<16;i++)cube(e,'پله',0,-3.6+i*.45,.35+i*.07,1.7,.32,.08,M.gold)}
+for(let x of [-18,18]){cube(levels[0],'هسته آسانسور',x,0,2.2,2.4,2.4,4.4,M.dark);cube(levels[0],'در آسانسور',x,-1.23,1.3,1.2,.08,2.6,M.gold);cube(levels[1],'آسانسور طبقه دوم',x,0,6.8,2.4,2.4,4,M.dark)}
+// سقف گنبدی شیشه‌ای و قاب‌های فلزی
+let dome=new T.Mesh(new T.SphereGeometry(1,64,32,0,Math.PI*2,0,Math.PI/2),M.glass);dome.scale.set(10.5,8,2.6);dome.position.z=9.4;roof.add(dome);for(let i=0;i<16;i++){let p=cube(roof,'قاب طلایی نورگیر',0,0,9.5,.07,17,.08,M.gold);p.rotation.z=i*Math.PI/16}
+for(let i=0;i<28;i++){let a=i*Math.PI*2/28,x=23*Math.cos(a),y=29*Math.sin(a),p=cube(root,'پنل طلایی نما',x,y,3,2.1,.18,3,M.gold);p.rotation.z=Math.atan2(y,x)+Math.PI/2}
+function mode(which){levels[0].visible=which!=='upper';levels[1].visible=which!=='ground';roof.visible=roofOn&&which!=='ground'}let roofOn=true;
+function active(id){document.querySelectorAll('button').forEach(b=>b.classList.toggle('active',b.id===id))}
+document.querySelector('#all').onclick=()=>{mode('all');active('all')};document.querySelector('#g').onclick=()=>{mode('ground');active('g')};document.querySelector('#u').onclick=()=>{mode('upper');active('u')};document.querySelector('#r').onclick=()=>{roofOn=!roofOn;roof.visible=roofOn;document.querySelector('#r').classList.toggle('active',roofOn)};document.querySelector('#s').onclick=()=>{let on=shopMeshes[0].material!==M.gold;shopMeshes.forEach(o=>o.material=on?M.gold:M.glass);document.querySelector('#s').classList.toggle('active',on)};
+document.querySelector('#reset').onclick=()=>{camera.position.set(68,-78,65);orbit.target.set(0,0,4);orbit.update();mode('all');active('all')};
+const ray=new T.Raycaster(),p=new T.Vector2();renderer.domElement.addEventListener('pointerup',e=>{let r=renderer.domElement.getBoundingClientRect();p.x=(e.clientX-r.left)/r.width*2-1;p.y=-(e.clientY-r.top)/r.height*2+1;ray.setFromCamera(p,camera);let h=ray.intersectObjects(shopMeshes);if(h.length){let i=shopMeshes.indexOf(h[0].object)+1;let el=document.querySelector('.info');el.textContent='واحد تجاری شماره '+String(i).padStart(2,'0')+' · '+(i<=70?'طبقه همکف':'طبقه دوم')+' · مدل مفهومی';}});
+function animate(){requestAnimationFrame(animate);orbit.update();renderer.render(scene,camera)}animate();addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
 </script></body></html>
